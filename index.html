@@ -6,19 +6,30 @@
     <meta name="description" content="Personal portfolio of Alex Morgan, a front-end developer and IT enthusiast.">
     <title>Alex Morgan | Portfolio</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
     <!-- Main navigation -->
     <header class="site-header">
         <nav class="navbar container" aria-label="Main navigation">
             <a class="logo" href="#home" aria-label="Alex Morgan portfolio home">AM<span>.</span></a>
-            <ul class="nav-links">
+            <ul class="nav-links" id="nav-links">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">
+                    <span class="theme-icon" aria-hidden="true">☾</span>
+                </button>
+                <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
         </nav>
     </header>
 
@@ -32,7 +43,7 @@
                     <h2>Front-End Developer &amp; IT Enthusiast</h2>
                     <p class="hero-intro">I build clean, responsive digital experiences and turn ideas into accessible websites that work beautifully on every screen.</p>
                     <div class="hero-actions">
-                        <a class="button button-primary" href="#projects">View My Work</a>
+                        <a class="button button-primary hero-projects-link" href="#projects">View My Work</a>
                         <a class="button button-outline" href="#contact">Let's Talk</a>
                     </div>
                 </div>
@@ -169,6 +180,27 @@
                         <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
                         <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
                     </div>
+
+                    <!-- Contact form with JavaScript validation -->
+                    <form class="contact-form" id="contact-form" novalidate>
+                        <div class="form-field">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" autocomplete="name" placeholder="Your name">
+                            <small class="field-error" id="name-error"></small>
+                        </div>
+                        <div class="form-field">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com">
+                            <small class="field-error" id="email-error"></small>
+                        </div>
+                        <div class="form-field">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Tell me about your project"></textarea>
+                            <small class="field-error" id="message-error"></small>
+                        </div>
+                        <button class="button form-submit" type="submit">Send Message</button>
+                        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+                    </form>
                 </div>
             </div>
         </section>
